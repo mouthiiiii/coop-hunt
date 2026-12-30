@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一起打怪</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="labels"></div>
+
+<div id="hud" hidden>
+  <div id="top">
+    <div id="invite">房間 <b id="room"></b> <button id="copy" type="button">複製邀請連結</button></div>
+    <div id="party"></div>
+  </div>
+  <div id="bag">
+    <span>獸皮 <b data-k="hide">0</b></span>
+    <span>礦石 <b data-k="ore">0</b></span>
+    <span>魔晶 <b data-k="crystal">0</b></span>
+    <span>擊倒 <b id="kills">0</b></span>
+  </div>
+  <div id="notice" role="status"></div>
+  <div id="bottom">
+    <div id="hp"><i></i><span></span></div>
+    <div id="slots">
+      <div class="slot"><i></i><b>左鍵</b><span>攻擊</span></div>
+      <div class="slot" id="s-skill"><i></i><b>Q</b><span></span></div>
+      <div class="slot" id="s-roll"><i></i><b>空白鍵</b><span>閃避</span></div>
+    </div>
+    <div id="help">WASD 移動，滑鼠瞄準，右鍵也能放技能</div>
+  </div>
+</div>
+
+<form id="menu">
+  <h1>一起打怪</h1>
+  <p id="demo-note">展示版：和機器人隊友一起打史萊姆。請用鍵盤和滑鼠操作。</p>
+  <label>角色名字<input id="name" maxlength="12" autocomplete="off" placeholder="冒險者"></label>
+  <fieldset><legend>顏色</legend><div id="colors"></div></fieldset>
+  <fieldset><legend>技能</legend>
+    <label class="pick"><input type="radio" name="skill" value="spin" checked><b>旋風斬</b><span>擊飛身邊所有怪物</span></label>
+    <label class="pick"><input type="radio" name="skill" value="heal"><b>治癒圈</b><span>幫自己和附近隊友補血</span></label>
+  </fieldset>
+  <label id="code-row">房間代碼<input id="code" maxlength="4" autocomplete="off" placeholder="留空就開新房間"></label>
+  <button id="go">開新房間</button>
+  <p id="error" role="alert"></p>
+</form>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

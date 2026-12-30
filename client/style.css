@@ -1,0 +1,55 @@
+:root { --ink: #f4f1e6; --panel: #1d2b2ae0; --line: #ffffff2e; --go: #ffc857; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; overflow: hidden; background: #a9d8d0; color: var(--ink);
+  font: 16px/1.5 "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", sans-serif; user-select: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 6px; background: var(--go); color: #2b2412; font-weight: 700; padding: 8px 14px; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+#menu { position: fixed; inset: 0; margin: auto; width: min(380px, calc(100vw - 32px)); height: fit-content;
+  max-height: calc(100vh - 32px); overflow: auto; padding: 24px; display: grid; gap: 16px; background: var(--panel); border-radius: 12px; }
+#menu h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+#menu > label { display: grid; gap: 4px; }
+#menu input:not([type=radio]) { width: 100%; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--line); background: #0003; color: inherit; }
+#menu input::placeholder { color: #f4f1e6a0; }
+#code { text-transform: uppercase; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+legend { padding: 0 0 4px; }
+#colors { display: flex; gap: 12px; }
+#colors input { appearance: none; width: 36px; height: 36px; margin: 0; border-radius: 50%; background: var(--c); cursor: pointer; }
+#colors input:checked { box-shadow: 0 0 0 3px #1d2b2a, 0 0 0 6px var(--ink); }
+.pick { display: grid; grid-template-columns: auto auto 1fr; gap: 8px; align-items: baseline; cursor: pointer; }
+.pick span { opacity: .8; font-size: 14px; }
+#demo-note { margin: 0; }
+body:not(.demo) #demo-note, .demo #invite { display: none; }
+.demo #menu > #code-row { display: none; }
+#error { margin: 0; min-height: 1.5em; color: #ffb4a2; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 2px #000a; }
+#top { position: absolute; left: 16px; top: 16px; display: grid; gap: 10px; }
+#top button { pointer-events: auto; font-size: 13px; padding: 4px 10px; text-shadow: none; margin-left: 6px; }
+#room { letter-spacing: .08em; }
+#party { display: grid; gap: 6px; width: 180px; }
+.mate { background: var(--panel); padding: 5px 10px 8px; border-radius: 6px; font-size: 14px; }
+.mate i { display: block; height: 6px; border-radius: 3px; background: #6fdc8c; transform-origin: left; }
+.mate.down i { background: #ffc857; }
+#bag { position: absolute; right: 16px; top: 16px; display: flex; gap: 16px; background: var(--panel); padding: 8px 14px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+#notice { position: absolute; top: 24%; width: 100%; text-align: center; font-size: 24px; font-weight: 700; padding: 0 16px; }
+#bottom { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(420px, calc(100vw - 32px)); display: grid; gap: 10px; justify-items: center; }
+#hp { position: relative; width: 100%; height: 22px; border-radius: 6px; overflow: hidden; background: #0009; }
+#hp i { position: absolute; inset: 0; background: #e2574c; transform-origin: left; }
+#hp span { position: relative; display: block; text-align: center; font-size: 14px; line-height: 22px; font-variant-numeric: tabular-nums; }
+#slots { display: flex; gap: 10px; }
+.slot { position: relative; overflow: hidden; width: 78px; padding: 6px 4px; text-align: center; background: var(--panel); border-radius: 8px; font-size: 14px; line-height: 1.4; }
+.slot b, .slot span { display: block; position: relative; }
+.slot i { position: absolute; inset: 0; background: #000a; transform-origin: bottom; transform: scaleY(0); }
+#help { font-size: 13px; }
+
+#labels { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#labels > * { position: absolute; left: 0; top: 0; white-space: nowrap; text-shadow: 0 1px 3px #000c; will-change: transform; }
+.tag { font-size: 14px; font-weight: 700; }
+.pop { font-size: 20px; font-weight: 800; }
+.pop.hurt { color: #ff9b8a; } .pop.heal { color: #9bf5a9; } .pop.loot { color: #ffe08a; font-size: 16px; }
+@media (max-width: 640px) { #bag { top: auto; bottom: 178px; left: 16px; right: 16px; justify-content: center; } }
