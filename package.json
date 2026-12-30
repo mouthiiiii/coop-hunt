@@ -1,0 +1,22 @@
+{
+  "name": "coop-hunt-demo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite build && node server/index.js",
+    "lan": "vite build && node server/index.js --lan",
+    "server": "node server/index.js",
+    "dev": "vite",
+    "demo": "vite build --base ./ --outDir ../dist-demo",
+    "bot": "node test/bot.js",
+    "test": "node --test test/game.test.js test/net.test.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
+}
